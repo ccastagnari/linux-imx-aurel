@@ -1,0 +1,59 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Neutronic NAND layout: A/B kernel, rootfs and app partitions.
+ * It must match the mtdparts used by U-Boot. Sized for a 512 MiB NAND.
+ * spl, uboot, uboot-env and the kernel1 range come from the Variscite file.
+ */
+
+#include "imx6ul-imx6ull-var-dart-nand.dtsi"
+
+&gpmi {
+	partition@3 {
+		label = "kernel1";
+	};
+
+	partition@4 {
+		label = "kernel2";
+		reg = <0x01100000 0x00c00000>;
+	};
+
+	partition@5 {
+		label = "rootfs1";
+		reg = <0x01d00000 0x08200000>;
+	};
+
+	partition@6 {
+		label = "rootfs2";
+		reg = <0x09f00000 0x08200000>;
+	};
+
+	/*
+	 * mtd numbers follow the order of the nodes, not the offsets. The
+	 * application, the flashing scripts and the boot EEPROM use them
+	 * (app1 = 7, app2 = 8, configurations = 9): do not reorder the nodes.
+	 */
+	partition@7 {
+		label = "app1";
+		reg = <0x13f00000 0x01e00000>;
+	};
+
+	partition@8 {
+		label = "app2";
+		reg = <0x15d00000 0x01e00000>;
+	};
+
+	/*
+	 * Right after rootfs2. Fixed anchor: same offset and size as the 5.4
+	 * layout, so the data survives a repartition. Never move it; resize
+	 * the others around it.
+	 */
+	partition@9 {
+		label = "configurations";
+		reg = <0x12100000 0x01e00000>;
+	};
+
+	partition@10 {
+		label = "download";
+		reg = <0x17b00000 0x08200000>;
+	};
+};

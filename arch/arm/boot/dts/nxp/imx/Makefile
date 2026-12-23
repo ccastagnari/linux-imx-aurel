@@ -464,6 +464,12 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
 	imx6ull-tqma6ull2-mba6ulx.dtb \
 	imx6ull-tqma6ull2l-mba6ulx.dtb \
 	imx6ull-uti260b.dtb \
+	imx6ull-neutronic-emmc-sd-card.dtb \
+	imx6ull-neutronic-emmc-wifi.dtb \
+	imx6ull-neutronic-emmc-wifi-iw61x.dtb \
+	imx6ull-neutronic-nand-sd-card.dtb \
+	imx6ull-neutronic-nand-wifi.dtb \
+	imx6ull-neutronic-nand-wifi-iw61x.dtb \
 	imx6ull-var-dart-6ulcustomboard-emmc-sd-card.dtb \
 	imx6ull-var-dart-6ulcustomboard-emmc-sd-card-wm8731.dtb \
 	imx6ull-var-dart-6ulcustomboard-emmc-wifi-iw61x.dtb \
