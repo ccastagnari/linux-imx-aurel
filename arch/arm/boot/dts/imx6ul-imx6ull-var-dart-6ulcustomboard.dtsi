@@ -59,6 +59,7 @@
 		debug_ledA {
 			gpios = <&gpio1 10 GPIO_ACTIVE_HIGH>;
 			label = "debug-led-A";
+			default-state = "off";
 		};		
 		
 		keyboard_ledA {
@@ -142,7 +143,7 @@
 	
 	pinctrl_gpio_leds: gpio_ledsgrp {
 		fsl,pins = <
-			MX6UL_PAD_JTAG_MOD__GPIO1_IO10		0x1b0b0 /* led DBG-A */
+			MX6UL_PAD_JTAG_MOD__GPIO1_IO10		0x130b0 /* led DBG-A */
 			MX6UL_PAD_CSI_HSYNC__GPIO4_IO20		0x1b0b0 /* led DBG-B */
 		>;
 	};
